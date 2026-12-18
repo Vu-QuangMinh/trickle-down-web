@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dollar Game Puzzle Explained: Rules, Example and Genus Rule</title>
+<meta name="description" content="The Dollar Game explained: rules, a worked example, when it can be won (the genus rule) and the maths behind it. Play it free as Trickle Down.">
+<link rel="canonical" href="https://rollingbearsstudio.com/trickle-down-web/dollar-game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Dollar Game Puzzle Explained: Rules, Example and Genus Rule">
+<meta property="og:description" content="The Dollar Game explained: rules, a worked example, when it can be won (the genus rule) and the maths behind it. Play it free as Trickle Down.">
+<meta property="og:url" content="https://rollingbearsstudio.com/trickle-down-web/dollar-game/">
+<meta property="og:image" content="https://rollingbearsstudio.com/trickle-down-web/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6846703870">
+<link rel="icon" href="../img/icon.webp">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Dollar Game: rules, examples and the maths", "description": "The Dollar Game explained: rules, a worked example, when it can be won (the genus rule) and the maths behind it. Play it free as Trickle Down.", "dateModified": "2026-12-18", "url": "https://rollingbearsstudio.com/trickle-down-web/dollar-game/", "image": "https://rollingbearsstudio.com/trickle-down-web/img/share.jpg", "author": {"@type": "Organization", "name": "Rolling Bears Studio"}, "publisher": {"@type": "Organization", "name": "Rolling Bears Studio"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Dollar Game?", "acceptedAnswer": {"@type": "Answer", "text": "A puzzle on a graph: each person (dot) has some dollars, possibly a debt. A move makes one person give $1 to every neighbour, or take $1 from every neighbour. You win when nobody is in debt."}}, {"@type": "Question", "name": "Who invented the Dollar Game?", "acceptedAnswer": {"@type": "Answer", "text": "It was introduced by the mathematician Matt Baker, in work with Serguei Norine on a Riemann-Roch theorem for graphs (2007). It is a version of the chip-firing game."}}, {"@type": "Question", "name": "Can every Dollar Game be won?", "acceptedAnswer": {"@type": "Answer", "text": "No. If the total money is negative it can never be won. If the total is at least the graph's genus (lines minus people plus one), it can always be won. In between, it depends."}}, {"@type": "Question", "name": "Does the order of moves matter?", "acceptedAnswer": {"@type": "Answer", "text": "No. The end result depends only on how many times each person gives or takes, not on the order."}}, {"@type": "Question", "name": "Where can I play it?", "acceptedAnswer": {"@type": "Answer", "text": "Trickle Down is a free game version for iPhone and web browsers, with a move limit and extra twists."}}]}</script>
+</head>
+<body>
+<header><a class="brand" href="../game/"><img src="../img/icon.webp" alt="" width="40" height="40">Trickle Down</a>
+<nav><a href="../game/">The game</a> <a href="../dollar-game/" class=on>What is the Dollar Game?</a> <a href="../dollar-game/how-to-solve/">How to solve it</a> <a href="../classroom/">For teachers</a> <a href="../">Play free online</a></nav></header>
+<main>
+<h1>The Dollar Game: rules, examples and the maths</h1>
+<p class="lead"><strong>The Dollar Game is a puzzle about people passing money along a network.</strong> Each person has some
+dollars, and some are in debt. On a move, one person either gives $1 to every person they are connected to, or takes $1 from every
+person they are connected to. You win when nobody is in debt.</p>
+<h2>The rules</h2>
+<ol>
+<li>The board is a <em>graph</em>: people (dots) joined by lines. Each person has a whole number of dollars; a negative number is a debt.</li>
+<li><strong>Give:</strong> a person pays $1 to each neighbour, so they lose as many dollars as they have lines.</li>
+<li><strong>Take:</strong> a person collects $1 from each neighbour.</li>
+<li>The total money never changes: a move only passes dollars along lines.</li>
+<li><strong>Goal:</strong> everyone at $0 or more.</li>
+</ol>
+<h2>A worked example</h2>
+<figure><svg viewBox="0 0 300 250" role="img" aria-label="Four people A, B, C, D. A owes 2 dollars, B has 3, C has 1, D owes 1." class="graph"><line x1="60" y1="60" x2="240" y2="60" /><line x1="240" y1="60" x2="240" y2="200" /><line x1="240" y1="200" x2="60" y2="200" /><line x1="60" y1="200" x2="60" y2="60" /><line x1="240" y1="60" x2="60" y2="200" /><g class="debt"><circle cx="60" cy="60" r="30" /><text x="60" y="56" class="who">A</text><text x="60" y="76" class="amt">-$2</text></g><g class="rich"><circle cx="240" cy="60" r="30" /><text x="240" y="56" class="who">B</text><text x="240" y="76" class="amt">$3</text></g><g class="rich"><circle cx="240" cy="200" r="30" /><text x="240" y="196" class="who">C</text><text x="240" y="216" class="amt">$1</text></g><g class="debt"><circle cx="60" cy="200" r="30" /><text x="60" y="196" class="who">D</text><text x="60" y="216" class="amt">-$1</text></g></svg>
+<figcaption>Start: A -$2, B $3, C $1, D -$1. Total: $1.</figcaption></figure>
+<p>A is $2 in debt and only has two friends, B and D. Taking from them twice pays off A's debt, but each time D sinks lower.
+D has three friends, so one take from D fixes D.</p>
+<table><tr><th>Move</th><th>What happens</th><th>Money after</th></tr><tr><td>1</td><td>A takes $1 from each friend</td><td>A $0, B $2, C $1, D -$2</td></tr><tr><td>2</td><td>A takes $1 from each friend</td><td>A $2, B $1, C $1, D -$3</td></tr><tr><td>3</td><td>D takes $1 from each friend</td><td>A $1, B $0, C $0, D $0</td></tr></table>
+<figure><svg viewBox="0 0 300 250" role="img" aria-label="Everyone at zero or more" class="graph"><line x1="60" y1="60" x2="240" y2="60" /><line x1="240" y1="60" x2="240" y2="200" /><line x1="240" y1="200" x2="60" y2="200" /><line x1="60" y1="200" x2="60" y2="60" /><line x1="240" y1="60" x2="60" y2="200" /><g class="rich"><circle cx="60" cy="60" r="30" /><text x="60" y="56" class="who">A</text><text x="60" y="76" class="amt">$1</text></g><g class="even"><circle cx="240" cy="60" r="30" /><text x="240" y="56" class="who">B</text><text x="240" y="76" class="amt">$0</text></g><g class="even"><circle cx="240" cy="200" r="30" /><text x="240" y="196" class="who">C</text><text x="240" y="216" class="amt">$0</text></g><g class="even"><circle cx="60" cy="200" r="30" /><text x="60" y="196" class="who">D</text><text x="60" y="216" class="amt">$0</text></g></svg><figcaption>Solved in 3 moves: nobody is in debt.</figcaption></figure>
+<h2>When can it be won?</h2>
+<p>Count the people <em>V</em> and the lines <em>E</em>. The graph's <strong>genus</strong> is <em>g = E - V + 1</em>, the number of
+independent loops. In the example, g = 5 - 4 + 1 = 2.</p>
+<ul>
+<li>If the total money is <strong>negative</strong>, the game can never be won: moves don't create money.</li>
+<li>If the total money is <strong>at least g</strong>, it can always be won, wherever the money starts. This is the
+headline result of Baker and Norine.</li>
+<li>If the total is between 0 and g - 1, it depends on where the money sits. The example above has total $1, less than g = 2,
+and it can still be won. Move the debts around and it might not be.</li>
+<li>On a <strong>tree</strong> (no loops, g = 0), any total of $0 or more can be won.</li>
+</ul>
+<h2>Two facts that make it easier</h2>
+<ul>
+<li><strong>Order doesn't matter.</strong> Only how many times each person gives or takes changes the result.</li>
+<li><strong>Everyone giving once changes nothing</strong>, so in a shortest solution at least one person never moves.</li>
+</ul>
+<p>Want strategies? Read <a href="how-to-solve/">how to solve the Dollar Game</a>.</p>
+<h2>The maths behind it</h2>
+<p>The Dollar Game is a form of <strong>chip-firing</strong>, which is closely related to the <strong>sandpile model</strong>.
+Matt Baker and Serguei Norine used it to prove a graph version of the Riemann-Roch theorem from algebraic geometry, where the
+money on each person is a "divisor" and the genus plays the same role as the genus of a surface.</p>
+<h2>Play it</h2>
+<p><a href="../game/">Trickle Down</a> turns the Dollar Game into a cozy town puzzle: a move limit, stars for the fewest moves, and twists like
+one-way lines and people who only give or only take.</p>
+<h2>Questions</h2>
+<details><summary>What is the Dollar Game?</summary><p>A puzzle on a graph: each person (dot) has some dollars, possibly a debt. A move makes one person give $1 to every neighbour, or take $1 from every neighbour. You win when nobody is in debt.</p></details>
+<details><summary>Who invented the Dollar Game?</summary><p>It was introduced by the mathematician Matt Baker, in work with Serguei Norine on a Riemann-Roch theorem for graphs (2007). It is a version of the chip-firing game.</p></details>
+<details><summary>Can every Dollar Game be won?</summary><p>No. If the total money is negative it can never be won. If the total is at least the graph's genus (lines minus people plus one), it can always be won. In between, it depends.</p></details>
+<details><summary>Does the order of moves matter?</summary><p>No. The end result depends only on how many times each person gives or takes, not on the order.</p></details>
+<details><summary>Where can I play it?</summary><p>Trickle Down is a free game version for iPhone and web browsers, with a move limit and extra twists.</p></details>
+<div class="cta"><a class="btn store" href="https://apps.apple.com/app/id6846703870">Get it on the App Store</a>
+<a class="btn play" href="../">Play free in your browser</a></div>
+</main>
+<footer><p>Trickle Down is a free puzzle game for iPhone (Android coming soon), made by <a href="/">Rolling Bears Studio</a>. <a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a></p>
+<p>Updated 2026-12-18</p></footer>
+</body>
+</html>

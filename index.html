@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Trickle Down: Free Number Puzzle Game - Play the Dollar Game Online</title>
+<meta name="description" content="Play Trickle Down free in your browser: give $1, take $1 and get the whole town out of debt in the fewest moves. A cozy logic puzzle based on the Dollar Game. Also on iPhone.">
+<link rel="canonical" href="https://rollingbearsstudio.com/trickle-down-web/">
+<meta property="og:title" content="Trickle Down: Free Number Puzzle Game">
+<meta property="og:image" content="https://rollingbearsstudio.com/trickle-down-web/img/share.jpg">
+<meta name="apple-itunes-app" content="app-id=6846703870">
+<link rel="alternate" href="https://rollingbearsstudio.com/trickle-down-web/game/" title="About the game">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Trickle Down: The Dollar Game","url":"https://rollingbearsstudio.com/trickle-down-web/","gamePlatform":"Web browser","genre":["Puzzle","Logic","Math"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://rollingbearsstudio.com/trickle-down-web/game/","https://apps.apple.com/app/id6846703870"]}</script>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #fff4df;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			<p><a href="game/">About Trickle Down</a> · <a href="dollar-game/">What is the Dollar Game?</a></p>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+<script>
+// Hidden page (home screen, other tab, screen off): the game loop stops by itself, the audio must be told to.
+(() => {
+	const contexts = window.tdAudio = [];
+	const Base = window.AudioContext || window.webkitAudioContext;
+	window.AudioContext = window.webkitAudioContext = class extends Base {
+		constructor(...args) { super(...args); contexts.push(this); }
+	};
+	const sync = () => contexts.forEach((c) => (document.hidden ? c.suspend() : c.resume()));
+	document.addEventListener("visibilitychange", sync);
+	window.addEventListener("pagehide", () => contexts.forEach((c) => c.suspend()));
+	window.addEventListener("pageshow", sync);
+	window.addEventListener("pointerdown", () => { if (!document.hidden) sync(); }, true);
+})();
+</script>
+<style>
+@font-face { font-family: td-caps; src: url(loading-caps.otf); font-display: swap; }
+#status { visibility: visible; background: #fff4df url(loading-bg.webp) center / cover; }
+#status-splash, #status-progress { display: none !important; }
+#td-load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7vh 0; box-sizing: border-box; color: #5a3d1e; font: 800 16px/1.35 "Arial Rounded MT Bold", Nunito, "Segoe UI", Roboto, sans-serif; text-align: center; }
+#td-logo { width: min(78vw, 42vh); animation: td-float 2.4s ease-in-out infinite; }
+@keyframes td-float { 50% { transform: translateY(-12px); } }
+#td-card { width: min(86vw, 420px); box-sizing: border-box; padding: 16px; background: rgba(255, 248, 232, .95); border: 3px solid #fff; border-radius: 22px; box-shadow: 0 6px 22px rgba(0, 0, 0, .28); }
+#td-bar { height: 22px; background: #e6d5b4; border-radius: 11px; overflow: hidden; }
+#td-fill { height: 100%; width: 4%; border-radius: 11px; transition: width .4s; background: repeating-linear-gradient(-45deg, #6fd038 0 12px, #5cbf29 12px 24px); background-size: 34px 34px; animation: td-run .8s linear infinite; }
+@keyframes td-run { to { background-position: 34px 0; } }
+#td-pct { font-family: td-caps, sans-serif; font-weight: 400; font-size: 22px; margin: 8px 0 6px; }
+#td-tip { min-height: 2.7em; color: #8a6a43; }
+#status-notice { position: relative; z-index: 2; }
+</style>
+<div id="td-load">
+	<img id="td-logo" src="loading-logo.webp" alt="Trickle Down">
+	<div id="td-card">
+		<div id="td-bar"><div id="td-fill"></div></div>
+		<div id="td-pct">Loading…</div>
+		<div id="td-tip">Goal: get everyone out of debt.</div>
+	</div>
+</div>
+<script>
+(() => {
+	const tips = [
+		"Goal: get everyone out of debt.",
+		"Tap a person, then GIVE: they pay $1 to every friend.",
+		"TAKE works the other way: $1 from every friend.",
+		"Stuck? The HINT button shows your next move.",
+		"Only the first visit takes this long.",
+	];
+	const $ = (id) => document.getElementById(id);
+	let ticks = 0;
+	const timer = setInterval(() => {
+		const bar = $("status-progress");
+		if (!$("td-fill")) return clearInterval(timer);
+		if (++ticks % 10 === 0) $("td-tip").textContent = tips[(ticks / 10) % tips.length];
+		if (bar && bar.hasAttribute("max")) {
+			const p = Math.min(100, Math.floor(bar.value / bar.max * 100));
+			$("td-fill").style.width = Math.max(4, p) + "%";
+			$("td-pct").textContent = p < 100 ? "Loading " + p + "%" : "Starting the game…";
+		}
+	}, 400);
+})();
+</script>
+
+			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"game-6c4bf3320a.bin","experimentalVK":false,"fileSizes":{"game-6c4bf3320a.bin":14141128,"index.wasm":37695054},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+

@@ -1,0 +1,12 @@
+# Trickle Down
+
+> Trickle Down: The Dollar Game is a free number puzzle game for iPhone (and web browsers). Tap a person to GIVE $1 to every
+> friend or TAKE $1 from every friend; get the whole town out of debt in the fewest moves. It is based on the Dollar Game,
+> a chip-firing puzzle from graph mathematics (Matt Baker and Serguei Norine).
+
+- [The game](https://rollingbearsstudio.com/trickle-down-web/game/): features, screenshots, FAQ
+- [What is the Dollar Game?](https://rollingbearsstudio.com/trickle-down-web/dollar-game/): rules, worked example, the genus rule
+- [How to solve the Dollar Game](https://rollingbearsstudio.com/trickle-down-web/dollar-game/how-to-solve/): strategy, fewest moves
+- [The Dollar Game in the classroom](https://rollingbearsstudio.com/trickle-down-web/classroom/): free lesson with four puzzles and answers
+- [App Store](https://apps.apple.com/app/id6846703870)
+- [Play free in a browser](https://rollingbearsstudio.com/trickle-down-web/)
